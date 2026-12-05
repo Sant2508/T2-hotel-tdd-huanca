@@ -1,4 +1,30 @@
 package pe.hotel;
 
-public class ReservaHabitacionServiceTest {
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class ReservaHabitacionServiceTest {
+
+    private final ReservaHabitacionService service = new ReservaHabitacionService();
+
+    @Test
+    @DisplayName("Test 1: Registrar habitación exitosamente con datos válidos")
+    void test1RegistroExitoso() {
+        String resultado = service.registrarHabitacion(
+                "101",
+                "Edward",
+                LocalDate.now().plusDays(1)
+        );
+        assertEquals("El registro ha sido exitoso", resultado);
+    }
+    @Test
+    @DisplayName("Test 2: Rechazar registro cuando hay campos en blanco")
+    void test2CamposEnBlanco() {
+        String resultado = service.registrarHabitacion("", "Edward", LocalDate.now().plusDays(1));
+        assertEquals("Debe ingresar los datos requeridos", resultado);
+    }
 }
