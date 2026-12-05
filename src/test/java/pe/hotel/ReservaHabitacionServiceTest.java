@@ -39,4 +39,10 @@ class ReservaHabitacionServiceTest {
         String resultado = service.registrarHabitacion("204", "Ana", LocalDate.now().plusDays(1));
         assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
     }
+    @Test
+    @DisplayName("Test 5: Rechazar fecha de reserva igual o anterior a la fecha actual")
+    void test5FechaReservaInvalida() {
+        String resultado = service.registrarHabitacion("305", "Edward", LocalDate.now());
+        assertEquals("Debe ingresar una fecha valida", resultado);
+    }
 }
