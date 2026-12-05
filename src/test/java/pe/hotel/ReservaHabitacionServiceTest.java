@@ -33,4 +33,10 @@ class ReservaHabitacionServiceTest {
         String resultado = service.registrarHabitacion("405", "Edward", LocalDate.now().plusDays(1));
         assertEquals("Ingrese una habitación valida", resultado);
     }
+    @Test
+    @DisplayName("Test 4: Rechazar nombre de cliente con menos de 4 caracteres alfabéticos")
+    void test4NombreClienteInvalido() {
+        String resultado = service.registrarHabitacion("204", "Ana", LocalDate.now().plusDays(1));
+        assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
+    }
 }
