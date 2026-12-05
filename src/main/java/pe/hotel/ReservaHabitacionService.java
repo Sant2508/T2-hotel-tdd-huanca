@@ -10,6 +10,9 @@ public class ReservaHabitacionService {
                 || fechaReserva == null) {
             return "Debe ingresar los datos requeridos";
         }
+        if (!numeroHabitacion.matches("^[1-3]\\d{2}$")) {
+            return "Ingrese una habitación valida";
+        }
         return "El registro ha sido exitoso";
     }
 }
